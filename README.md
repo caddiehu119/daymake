@@ -13,3 +13,5 @@
 个人非商业使用免费。未经项目权利人书面授权不得商用。详见 LICENSE.txt。此为公开可获取、非商业授权软件，并非 OSI 意义的开源软件。第三方组件各自的许可及声明适用。
 
 注意：不要上传个人备份、账户数据、私钥、签名文件、测试记录或开发环境配置。
+
+- [PhoenixDream (Jack)](https://github.com/PhoenixDream) — Android 版本制作
