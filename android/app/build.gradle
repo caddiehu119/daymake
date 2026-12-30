@@ -1,0 +1,26 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace = 'local.daymark.android'
+    compileSdk = 37
+    buildToolsVersion = '36.0.0'
+    defaultConfig {
+        applicationId = 'local.daymark.android'
+        minSdk = 26
+        // 37 起访问局域网需要额外的运行时权限，升级前要先补上申请流程。
+        targetSdk = 36
+        versionCode = 191
+        versionName = '1.9.1'
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+tasks.named('preBuild') {
+    def page = file('src/main/assets/web/index.html')
+    doFirst {
+        if (!page.exists()) throw new GradleException('请先运行 node tools/build-web.mjs 生成网页资源')
+    }
+}
