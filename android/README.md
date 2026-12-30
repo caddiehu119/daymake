@@ -19,4 +19,4 @@ node tools/build-web.mjs
 
 - `app/src/main/assets/web` 是生成的，不入库；安卓专用的页面调整都写在 `tools/build-web.mjs`。
 - 发新版前调高 `app/build.gradle` 里的 `versionCode`。
-- 签名文件不要提交。换签名后不能覆盖安装，需先导出备份再重装。
+- 正式版用 `./gradlew assembleRelease`，签名信息写在 `keystore.properties`（字段见 `app/build.gradle`）。签名文件和密码不要提交。换签名后不能覆盖安装，需先导出备份再重装。

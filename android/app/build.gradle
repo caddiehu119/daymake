@@ -1,6 +1,26 @@
 plugins { id 'com.android.application' }
 
+// 正式签名信息放在 android/keystore.properties（不入库）：storeFile、storePassword、keyAlias
+def signing = new Properties()
+def signingFile = rootProject.file('keystore.properties')
+if (signingFile.exists()) signingFile.withReader('UTF-8') { signing.load(it) }
+
 android {
+    signingConfigs {
+        if (signing.storeFile) {
+            release {
+                storeFile = file(signing.storeFile)
+                storePassword = signing.storePassword
+                keyAlias = signing.keyAlias
+                keyPassword = signing.storePassword
+            }
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.findByName('release')
+        }
+    }
     namespace = 'local.daymark.android'
     compileSdk = 37
     buildToolsVersion = '36.0.0'
